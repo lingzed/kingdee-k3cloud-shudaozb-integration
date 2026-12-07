@@ -19,6 +19,7 @@ DEFAULT_HEADERS = {
 }
 DEFAULT_TIMEOUT = 10  # 秒
 
+
 # 请求底层封装
 def httpRequest(method, url, body, headers, timeout):
     # 很多第三方 HTTPS 接口要求 TLS 1.2；.NET 4.5 默认可能还是 TLS 1.0，.NET 4.0 没有 Tls12 枚举，忽略即可
@@ -73,7 +74,7 @@ def httpRequest(method, url, body, headers, timeout):
         status = Convert.ToInt32(resp.StatusCode)
 
         try:
-            # 响应头 X-Exce-Id，执行id，用于日志追踪
+            # 响应头 X-Exec-Id，执行id，用于日志追踪
             execId = resp.Headers["x-exec-id"]
         except Exception as ex:
             execId = None
@@ -88,6 +89,7 @@ def httpRequest(method, url, body, headers, timeout):
     finally:
         resp.Close()
 
+
 # POST请求
 def httpPost(url, payload, headers, timeout):
     if isinstance(payload, basestring):
@@ -96,9 +98,11 @@ def httpPost(url, payload, headers, timeout):
         body = toJsonStr(payload)
     return httpRequest(u"POST", url, body, headers, timeout)
 
+
 # 序列化为json字符串
 def toJsonStr(obj):
     return JsonConvert.SerializeObject(obj)
+
 
 # 反序列化为Json节点对象
 def toJsonObj(text):
@@ -107,7 +111,9 @@ def toJsonObj(text):
     except Exception as ex:
         msg = "反序列化失败：{0}\n原json字符串：{1}".format(ex, text)
         raise Exception(msg)
-    
+
+
+# 响应结果处理方式1
 def resProcess1(resItem):
     code = Convert.ToString(resItem["errorCode"])
     if code == "200":
@@ -121,6 +127,8 @@ def resProcess1(resItem):
         msg += "{0}、{1}\n".format(i + 1, m)
     return False, msg + "\n" # 多个操作之间空一行分隔
 
+
+# 响应结果处理方式2
 def resProcess2(resItem, *keys):
     # resItem["Result"]["ResponseStatus"]["Errors"]
     temp = None
@@ -136,6 +144,8 @@ def resProcess2(resItem, *keys):
         msg += "{0}、{1}\n".format(i + 1, err)
     return False, msg + "\n" # 多个操作之间空一行分隔
 
+
+# 响应结果处理方式3
 def resProcess3(resItem):
     action = Convert.ToString(resItem["Action"])
     msg = "同步操作（{0}）错误信息：\n".format(action)
@@ -152,6 +162,10 @@ def resProcess3(resItem):
         i += 1
     return isSuccess, msg + "\n" # 多个操作之间空一行分隔
 
+
+# ======================================================================================
+# ==================================== BarItemClick ====================================
+# ======================================================================================
 def BarItemClick(e):
     if e.BarItemKey != btnKey:
         return
@@ -182,7 +196,7 @@ def BarItemClick(e):
     body = {"Data": datas}
     status, resText, execId = httpPost(url, body, {"X-Api-Key":"835114a6-958d-4567-a629-0e64220dc33d"}, 60)
     
-    msg = "X-Exce-Id：{0}\n".format("无响应头X-Exce-Id" if execId is None else execId)
+    msg = "X-Exec-Id：{0}\n".format("无响应头X-Exec-Id" if execId is None else execId)
     if status != 200:
         msg = "{0}核算单据同步接口异常，响应码：{1}，响应体：{2}".format(msg, status, resText)
         this.View.ShowErrMessage(msg)
