@@ -119,7 +119,7 @@ def resProcess1(resItem):
     if code == "200":
         return True, ""
     action = Convert.ToString(resItem["Action"])
-    msg = "同步操作（{0}）错误信息：\n".format(action)
+    msg = "执行同步操作（{0}）失败：\n".format(action)
     message = Convert.ToString(resItem["message"])
     ms = message.split("；")
     for i in range(ms.Count):
@@ -138,7 +138,7 @@ def resProcess2(resItem, *keys):
     if errors is None or errors.Count == 0:
         return True, ""
     action = Convert.ToString(resItem["Action"])
-    msg = "同步操作（{0}）错误信息：\n".format(action)
+    msg = "执行同步操作（{0}）失败：\n".format(action)
     for i in range(errors.Count):
         err = Convert.ToString(errors[i])
         msg += "{0}、{1}\n".format(i + 1, err)
@@ -148,7 +148,7 @@ def resProcess2(resItem, *keys):
 # 响应结果处理方式3
 def resProcess3(resItem):
     action = Convert.ToString(resItem["Action"])
-    msg = "同步操作（{0}）错误信息：\n".format(action)
+    msg = "执行同步操作（{0}）失败：\n".format(action)
     isSuccess = True
     datas = resItem["Data"]
     i = 1

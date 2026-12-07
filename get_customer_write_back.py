@@ -76,7 +76,7 @@ def httpRequest(method, url, body, headers, timeout):
         status = Convert.ToInt32(resp.StatusCode)
 
         try:
-            # 响应头 X-Exce-Id，执行id，用于日志追踪
+            # 响应头 X-Exec-Id，执行id，用于日志追踪
             execId = resp.Headers["x-exec-id"]
         except Exception as ex:
             execId = None
