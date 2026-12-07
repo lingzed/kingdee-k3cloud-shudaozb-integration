@@ -1,3 +1,4 @@
+# 获取客户信息并回写
 import clr
 clr.AddReference('Kingdee.BOS')
 clr.AddReference('Kingdee.BOS.Core')
