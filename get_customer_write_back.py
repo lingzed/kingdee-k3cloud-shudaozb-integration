@@ -167,7 +167,7 @@ def BarItemClick(e):
     url = "http://172.16.54.66:82/webhook/6d4c0bf2-e016-4b72-9386-2ee98e377aea/customer/{0}?src=cosmic".format(sCode)
     status, resText, execId = httpGet(url, {"X-Api-Key":"835114a6-958d-4567-a629-0e64220dc33d"}, 30)
     
-    title = "X-Exce-Id：{0}\n".format("无响应头X-Exce-Id" if execId is None else execId)
+    title = "X-Exec-Id：{0}\n".format("无响应头X-Exec-Id" if execId is None else execId)
     if status != 200:
         errMsg = "{0}获取客户信息接口异常，响应码：{1}，响应体：{2}".format(title, status, resText)
         this.View.ShowErrMessage(errMsg)

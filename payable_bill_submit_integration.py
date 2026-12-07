@@ -73,7 +73,7 @@ def httpRequest(method, url, body, headers, timeout):
         status = Convert.ToInt32(resp.StatusCode)
 
         try:
-            # 响应头 X-Exce-Id，执行id，用于日志追踪
+            # 响应头 X-Exec-Id，执行id，用于日志追踪
             execId = resp.Headers["x-exec-id"]
         except Exception as ex:
             execId = None
@@ -127,7 +127,7 @@ def resProcess1(resItem):
     if code == "200":
         return True, ""
     action = Convert.ToString(resItem["Action"])
-    msg = "同步操作（{0}）错误信息：\n".format(action)
+    msg = "执行同步操作（{0}）失败：\n".format(action)
     message = Convert.ToString(resItem["message"])
     ms = message.split("；")
     for i in range(ms.Count):
@@ -141,7 +141,7 @@ def resProcess2(resItem):
     if errors is None or errors.Count == 0:
         return True, ""
     action = Convert.ToString(resItem["Action"])
-    msg = "同步操作（{0}）错误信息：\n".format(action)
+    msg = "执行同步操作（{0}）失败：\n".format(action)
     for i in range(errors.Count):
         err = Convert.ToString(errors[i])
         msg += "{0}、{1}\n".format(i + 1, err)
@@ -150,7 +150,7 @@ def resProcess2(resItem):
 # 响应结果处理方式3
 def resProcess3(resItem):
     action = Convert.ToString(resItem["Action"])
-    msg = "同步操作（{0}）错误信息：\n".format(action)
+    msg = "执行同步操作（{0}）失败：\n".format(action)
     isSuccess = True
     datas = resItem["Data"]
     i = 1
